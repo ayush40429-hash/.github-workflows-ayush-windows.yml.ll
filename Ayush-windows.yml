@@ -1,0 +1,21 @@
+name: Ayush Cloud Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Show Windows Specifications
+        shell: pwsh
+        run: |
+          Write-Host "AYUSH CLOUD WINDOWS"
+
+          Get-CimInstance Win32_ComputerSystem |
+            Select-Object TotalPhysicalMemory, NumberOfLogicalProcessors
+
+          Get-PSDrive C
+
+          Write-Host "Windows is running!"
